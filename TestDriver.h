@@ -3,7 +3,7 @@
 **                                                                      **
 **                      ---  Unit Test Driver  ---                      **
 **                                                                      **
-**          Copyright (C), 2016-2025, Takahiro Itou                     **
+**          Copyright (C), 2016-2026, Takahiro Itou                     **
 **          All Rights Reserved.                                        **
 **                                                                      **
 **          License: (See COPYING or LICENSE files)                     **
@@ -98,8 +98,27 @@ void  assertEqual(
     return;
 }
 
+template  <typename  T>
+void  assertBoolean(
+        const  T        cond,
+        const  char  *  szFile,
+        const  int      nLine)
+{
+    if ( ! cond ) {
+        std::cerr   <<  "\nAssertion Failed."
+                    <<  "\n  Condition: "   <<  toString(cond)
+                    <<  std::endl;
+        exit ( 1 );
+    }
+    return;
+}
+
+
 #define     CPPUNIT_ASSERT_EQUAL(exp, act)      \
     assertEqual(exp,  act,  __FILE__,  __LINE__)
+
+#define     CPPUNIT_ASSERT(condition)           \
+    assertBoolean(condition, __FILE__, __LINE__)
 
 #endif  //  ! ( HAVE_CPPUNIT )
 
